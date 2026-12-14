@@ -1,9 +1,12 @@
-Vim Script Project Template
-===========================
+vim-interminable
+================
 
-[kevinoid](https://github.com/kevinoid)'s project template for
-[Vim](https://www.vim.org/)/[Neovim](https://neovim.io/) plugins written in
-[Vim script](https://vimhelp.org/usr_41.txt.html).
+A color scheme for [Vim](https://www.vim.org/) and
+[Neovim](https://neovim.io/) which attempts to faithfully reproduce the
+default Vim terminal color scheme in
+[GUI](https://vimhelp.org/gui.txt.html#gui) mode (for both
+[GVim](https://vimhelp.org/starting.txt.html#gvim) and
+['termguicolors'](https://vimhelp.org/options.txt.html#%27termguicolors%27)).
 
 
 ## Features
@@ -13,20 +16,29 @@ Vim Script Project Template
 
 ## Installation
 
-This plugin can be installed using a plugin manager:
+This color scheme can be installed using a plugin manager:
 
-| Plugin Manager                                       | Command                                     |
-| ---------------------------------------------------- | ------------------------------------------- |
-| [NeoBundle](https://github.com/Shougo/neobundle.vim) | `NeoBundle 'kevinoid/vim-project-template'` |
-| [Vim-plug](https://github.com/junegunn/vim-plug)     | `Plug 'kevinoid/vim-project-template'`      |
-| [Vundle](https://github.com/VundleVim/Vundle.vim)    | `Plugin 'kevinoid/vim-project-template'`    |
+| Plugin Manager                                       | Command                                 |
+| ---------------------------------------------------- | --------------------------------------- |
+| [NeoBundle](https://github.com/Shougo/neobundle.vim) | `NeoBundle 'kevinoid/vim-interminable'` |
+| [Vim-plug](https://github.com/junegunn/vim-plug)     | `Plug 'kevinoid/vim-interminable'`      |
+| [Vundle](https://github.com/VundleVim/Vundle.vim)    | `Plugin 'kevinoid/vim-interminable'`    |
 
 Or git:
 
-| ['runtimepath'](https://vimhelp.org/options.txt.html#%27runtimepath%27) Manager | Command                                                                                                         |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [Vim packages](https://vimhelp.org/repeat.txt.html#packages)                    | `git clone https://github.com/kevinoid/vim-package-template.git ~/.vim/pack/plugins/start/vim-package-template` |
-| [pathogen.vim](https://github.com/tpope/vim-pathogen)                           | `git clone https://github.com/kevinoid/vim-package-template.git ~/.vim/bundle/vim-package-template`             |
+| ['runtimepath'](https://vimhelp.org/options.txt.html#%27runtimepath%27) Manager | Command                                                                                                 |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [Vim packages](https://vimhelp.org/repeat.txt.html#packages)                    | `git clone https://github.com/kevinoid/vim-interminable.git ~/.vim/pack/plugins/start/vim-interminable` |
+| [pathogen.vim](https://github.com/tpope/vim-pathogen)                           | `git clone https://github.com/kevinoid/vim-interminable.git ~/.vim/bundle/vim-interminable`             |
+
+Or by saving <colors/interminable.vim> into
+['runtimepath'](https://vimhelp.org/options.txt.html#%27runtimepath%27) (e.g.
+`~/.vim/colors/`).
+
+Once installed, it can be loaded by running [`:colorscheme
+interminable`](https://vimhelp.org/syntax.txt.html#%3Acolorscheme).  It can be
+loaded by default by adding the command to
+[vimrc](https://vimhelp.org/starting.txt.html#vimrc).
 
 
 ## Contributing
@@ -40,7 +52,3 @@ and [Code of Conduct](CODE_OF_CONDUCT.md).
 This project is available under the terms of the [Apache License
 2.0](LICENSE.txt). See the [summary at
 TLDRLegal](https://www.tldrlegal.com/license/apache-license-2-0-apache-2-0).
-
-The [template](https://github.com/kevinoid/vim-project-template) upon which
-this project is based is available under the terms of
-[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
