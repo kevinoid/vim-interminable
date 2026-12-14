@@ -1,0 +1,45 @@
+# GitHub Actions Workflow
+# https://docs.github.com/actions/reference/workflow-syntax-for-github-actions
+
+name: CI for Vim Script
+
+on:   # yamllint disable-line rule:truthy
+  pull_request:
+    branches-ignore:
+    - template
+    paths:
+    - '**/*.vim'
+    - '**/*.vim'
+  push:
+    branches-ignore:
+    - template
+    paths:
+    - '**/*.vim'
+    - '**/*.vim'
+    - .github/workflows/ci-vim.yml
+  schedule:
+  # Run once a month (at 8:40 AM UTC) to check for exogenous breakage.
+  - cron: '40 8 2 * *'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  test:
+    name: Lint, Validate, and Test
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Install pipx test dependencies
+      run: |
+        pipx install vim-vint
+        # Workaround for https://github.com/Vimjas/vint/issues/394
+        # Use setuptools 80.8.0 to avoid UserWarning in 80.9.0 and later:
+        # https://github.com/pypa/setuptools/pull/5014
+        pipx inject --force vim-vint "setuptools==80.8.0"
+
+    - name: Lint with vint
+      run: vint -s .
