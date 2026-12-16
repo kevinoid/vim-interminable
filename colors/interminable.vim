@@ -3,7 +3,7 @@
 " Author:       Kevin Locke <kevin@kevinlocke.name>
 " Maintainer:   Kevin Locke <kevin@kevinlocke.name>
 " Website:      https://github.com/kevinoid/vim-intermintable
-" License:      Code from highlight.c is VIM License, the rest is Apache 2.0
+" License:      Code from highlight.c is VIM, the rest is Apache 2.0
 " Last Change:  2026 Dec 16
 "
 " The interminable color scheme attempts to faithfully reproduce the

@@ -41,6 +41,24 @@ loaded by default by adding the command to
 [vimrc](https://vimhelp.org/starting.txt.html#vimrc).
 
 
+## Divergences
+
+There are a few divergences between the default terminal color scheme in Vim
+and Neovim:
+
+- `DiffText` has `ctermfg=Black` when `&bg == 'dark'`, and
+  `DiffAdd` and `DiffChange` have `ctermfg=Black` when `&bg == 'light'` in Vim
+  since [patch
+  9.2.0831](https://github.com/vim/vim/commit/e10bba88c22c6734c4a3a085ecc9e09d3062a217)),
+  which has not (as of v0.13.0) been ported to Neovim. This change is kept in
+  vim-interminable to improve readability.
+- `TabLine` and `TabLineSel` have `nocombine` in `cterm` in Neovim since
+  [3f25e81c5b](https://github.com/neovim/neovim/commit/3f25e81c5bc82fe5eaed3b597a1bc647e50ea5a4).
+  This change is kept in vim-interminable to avoid unintended attribute
+  inheritance in Neovim due to
+  [#29976](https://github.com/neovim/neovim/pull/29976).
+
+
 ## Contributing
 
 Contributions are welcome.  See the [Contributing Guidelines](CONTRIBUTING.md)
