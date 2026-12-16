@@ -25,12 +25,15 @@ BEGIN {
         exit 1
     }
 
+    match($0, /^[[:space:]]*/)
+    indent = substr($0, RSTART, RLENGTH)
+
     # retain BEGIN marker
     print
 
-    # insert content from filename
+    # insert content from filename, indented to match BEGIN marker
     while ((rc = (getline line < filename)) > 0) {
-        print line
+        print indent line
     }
     if (rc < 0) {
         print "Error: Error reading from " filename > "/dev/stderr"
