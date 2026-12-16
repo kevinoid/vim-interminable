@@ -41,6 +41,24 @@ BEGIN {
     color_map["red"] = "#ff5555"
     color_map["white"] = "#ffffff"
     color_map["yellow"] = "#ffff55"
+
+    # Map color numbers as well
+    color_map[0] = color_map["black"]
+    color_map[1] = color_map["darkred"]
+    color_map[2] = color_map["darkgreen"]
+    color_map[3] = color_map["brown"]
+    color_map[4] = color_map["darkblue"]
+    color_map[5] = color_map["darkmagenta"]
+    color_map[6] = color_map["darkcyan"]
+    color_map[7] = color_map["lightgray"]
+    color_map[8] = color_map["darkgray"]
+    color_map[9] = color_map["red"]
+    color_map[10] = color_map["green"]
+    color_map[11] = color_map["yellow"]
+    color_map[12] = color_map["blue"]
+    color_map[13] = color_map["magenta"]
+    color_map[14] = color_map["cyan"]
+    color_map[15] = color_map["white"]
 }
 
 function cterm_to_gui(key, val) {
