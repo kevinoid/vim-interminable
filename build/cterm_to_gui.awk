@@ -84,7 +84,9 @@ function cterm_to_gui(key, val) {
 
     # create gui equivalents for each cterm argument
     newcmd = ""
+    have_cterm = 0
     while (match(cmd, /cterm(fg|bg)?=[^[:space:]]*/)) {
+        have_cterm = 1
         keyarg = substr(cmd, RSTART, RLENGTH)
         eq = index(keyarg, "=")
         newcmd = newcmd \
@@ -95,7 +97,17 @@ function cterm_to_gui(key, val) {
     }
     newcmd = newcmd cmd
 
-    print newcmd
+    if (!have_cterm) {
+        # highlight commands without cterm are preserved:
+        # - Cursor/lCursor are only applied in gui mode.
+        #   A highlight is necessary for visibility.
+        # - TitleBar/TitleBarNC only apply in gvim GUI.
+        # - Normal gui=NONE why?  Seems harmless.
+        print
+    } else {
+        print newcmd
+    }
+
     next
 }
 
