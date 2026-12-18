@@ -7,6 +7,11 @@ BEGIN {
         exit 1
     }
 
+    if (!syncolor_vim) {
+        print "Error: syncolor_vim must be defined by caller" >"/dev/stderr"
+        exit 1
+    }
+
     if (!vim_lua) {
         print "Error: vim_lua must be defined by caller" >"/dev/stderr"
         exit 1
@@ -17,6 +22,9 @@ BEGIN {
     if (index($0, "highlight.c")) {
         in_repl = "highlight.c"
         filename = highlight_c
+    } else if (index($0, "syncolor.vim")) {
+        in_repl = "syncolor.vim"
+        filename = syncolor_vim
     } else if (index($0, "vim.lua")) {
         in_repl = "vim.lua"
         filename = vim_lua

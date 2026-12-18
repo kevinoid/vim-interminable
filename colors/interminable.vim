@@ -23,6 +23,9 @@ let g:colors_name = 'interminable'
 
 " === BEGIN code from Vim src/highlight.c ===
 " === END code from Vim src/highlight.c ===
+"
+" === BEGIN code from Vim runtime/syntax/syncolor.vim ===
+" === END code from Vim runtime/syntax/syncolor.vim ===
 
 if has('nvim')
     " === BEGIN code from Neovim runtime/colors/vim.lua ===
