@@ -27,8 +27,7 @@ curl --parallel --silent --show-error \
 
 "$script_dir"/extract_highlight_c.awk highlight.c >highlight.vim
 "$script_dir"/cterm_to_gui.awk highlight.vim >highlight-cterm.vim
-"$script_dir"/apply_fixes.awk highlight-cterm.vim >highlight-fixed.vim
-"$script_dir"/nocombine.awk highlight-fixed.vim >highlight-nocombine.vim
+"$script_dir"/nocombine.awk highlight-cterm.vim >highlight-nocombine.vim
 
 "$script_dir"/extract_vim_lua.awk vim.lua >nvim.vim
 "$script_dir"/cterm_to_gui.awk nvim.vim >nvim-cterm.vim
