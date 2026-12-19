@@ -6,12 +6,14 @@ A color scheme for [Vim](https://www.vim.org/) and
 default Vim terminal color scheme in
 [GUI](https://vimhelp.org/gui.txt.html#gui) mode (for both
 [GVim](https://vimhelp.org/starting.txt.html#gvim) and
-['termguicolors'](https://vimhelp.org/options.txt.html#%27termguicolors%27)).
+['termguicolors'](https://vimhelp.org/options.txt.html#%27termguicolors%27)),
+with optional support for spelling undercurl.
 
 
 ## Features
 
 - Compatible with Vim 8.0+ and Neovim 0.9+.
+- Optional undercurl for `Spell*` groups.
 
 
 ## Installation
@@ -39,6 +41,22 @@ Once installed, it can be loaded by running [`:colorscheme
 interminable`](https://vimhelp.org/syntax.txt.html#%3Acolorscheme).  It can be
 loaded by default by adding the command to
 [vimrc](https://vimhelp.org/starting.txt.html#vimrc).
+
+
+## Undercurl
+
+Using a background color for spelling issues is visually noisy and lacks
+sufficient contrast with many foreground colors.  To avoid these problems and
+use the conventional colored undercurl (or colored underline on terminals
+which don't support undercurl), a `interminable-undercurl` color scheme is
+also provided by this package.
+
+To use it, install this package as described above (additionally saving
+<colors/interminable-undercurl.vim> into
+['runtimepath'](https://vimhelp.org/options.txt.html#%27runtimepath%27)
+alongside <colors/interminable.vim>, if downloaded individually), then
+run [`:colorscheme
+interminable-undercurl`](https://vimhelp.org/syntax.txt.html#%3Acolorscheme).
 
 
 ## Divergences
