@@ -72,9 +72,10 @@ function highlight_nocombine(line,
     # font, start, end, ctermfont, and ctermul do not appear in default colors:
     # https://github.com/vim/vim/blob/master/src/highlight.c
     # https://github.com/neovim/neovim/blob/master/src/nvim/highlight_group.c
-    # blend appears in neovim, but is rare and need not be overridden.
+    # blend appears in Neovim, but is rare and need not be overridden.
+    # set term for Vim, but not Neovim, preserve for both
     return prefix \
-        "term=" (term ? term : "NONE") \
+        ((term || !is_nvim) ? "term=" (term ? term : "NONE") : "") \
         " cterm=" (cterm ? nocombine(cterm) : "NONE") \
         " ctermbg=" (ctermbg ? ctermbg : "NONE") \
         " ctermfg=" (ctermfg ? ctermfg : "NONE") \

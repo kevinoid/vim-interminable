@@ -36,7 +36,7 @@ curl --parallel --silent --show-error \
 
 "$script_dir"/extract_vim_lua.awk vim.lua >nvim.vim
 "$script_dir"/cterm_to_gui.awk nvim.vim >nvim-cterm.vim
-"$script_dir"/nocombine.awk nvim-cterm.vim >nvim-nocombine.vim
+"$script_dir"/nocombine.awk -v is_nvim=1 nvim-cterm.vim >nvim-nocombine.vim
 
 cat highlight-nocombine.vim syncolor-nocombine.vim >vim-nocombine.vim
 "$script_dir"/comment_existing.awk vim-nocombine.vim nvim-nocombine.vim >nvim-commented.vim
