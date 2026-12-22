@@ -9,6 +9,8 @@
 " The interminable color scheme attempts to faithfully reproduce the
 " default Vim terminal color scheme in GUI mode (for GVim and
 " termguicolors).
+"
+" Note: Does not check &t_Co >= 16, since it only uses 16 colors.
 
 " Clear any previous highlighting
 highlight clear
