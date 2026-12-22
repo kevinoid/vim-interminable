@@ -27,6 +27,11 @@ BEGIN {
         in_repl = 1
         last_begin = "syncolor.vim"
         filename = syncolor_vim
+    } else if (index($0, "termdebug.vim")) {
+        # TODO: Write extractor script
+        last_begin = "termdebug.vim"
+        print
+        next
     } else if (index($0, "vim.lua")) {
         in_repl = 1
         last_begin = "vim.lua"

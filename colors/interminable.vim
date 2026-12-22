@@ -238,6 +238,16 @@ highlight! link SpecialComment Special
 highlight! link Debug Special
 " === END code from Vim runtime/syntax/syncolor.vim ===
 
+" === BEGIN code from Vim runtime/pack/dist/opt/termdebug/plugin/termdebug.vim ===
+if &background is# 'light'
+    highlight debugPC term=reverse cterm=NONE ctermbg=LightBlue ctermfg=NONE gui=NONE guibg=#5fd7ff guifg=NONE guisp=NONE
+else
+    highlight debugPC term=reverse cterm=NONE ctermbg=DarkBlue ctermfg=NONE gui=NONE guibg=#0000aa guifg=NONE guisp=NONE
+endif
+highlight debugBreakpoint term=reverse cterm=NONE ctermbg=Red ctermfg=NONE gui=NONE guibg=#ff5555 guifg=NONE guisp=NONE
+highlight debugBreakpointDisabled term=reverse cterm=NONE ctermbg=Gray ctermfg=NONE gui=NONE guibg=#a8a8a8 guifg=NONE guisp=NONE
+" === END code from Vim runtime/pack/dist/opt/termdebug/plugin/termdebug.vim ===
+
 if has('nvim')
     " === BEGIN code from Neovim runtime/colors/vim.lua ===
     "highlight clear Normal
