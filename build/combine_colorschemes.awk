@@ -20,13 +20,16 @@ BEGIN {
 
 /^[[:space:]]*".*[[:space:]]BEGIN[[:space:]]/ {
     if (index($0, "highlight.c")) {
-        in_repl = "highlight.c"
+        in_repl = 1
+        last_begin = "highlight.c"
         filename = highlight_c
     } else if (index($0, "syncolor.vim")) {
-        in_repl = "syncolor.vim"
+        in_repl = 1
+        last_begin = "syncolor.vim"
         filename = syncolor_vim
     } else if (index($0, "vim.lua")) {
-        in_repl = "vim.lua"
+        in_repl = 1
+        last_begin = "vim.lua"
         filename = vim_lua
     } else {
         print "Error: Unrecognized BEGIN block: " $0 >"/dev/stderr"
@@ -52,12 +55,13 @@ BEGIN {
 }
 
 /^[[:space:]]*".*[[:space:]]END[[:space:]]/ {
-    if (!in_repl || !index($0, in_repl)) {
-        print "Error: END does not match " in_repl ": " $0 >"/dev/stderr"
+    if (!last_begin || !index($0, last_begin)) {
+        print "Error: END does not match " last_begin ": " $0 >"/dev/stderr"
         exit 1
     }
 
-    in_repl = ""
+    in_repl = 0
+    last_begin = ""
 }
 
 # pass through everything else
