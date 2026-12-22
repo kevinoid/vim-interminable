@@ -27,7 +27,8 @@ curl --parallel --silent --show-error \
 # Use temporary files instead.
 
 "$script_dir"/extract_highlight_c.awk highlight.c >highlight.vim
-"$script_dir"/cterm_to_gui.awk highlight.vim >highlight-cterm.vim
+"$script_dir"/normal_first.awk highlight.vim >highlight-normal.vim
+"$script_dir"/cterm_to_gui.awk highlight-normal.vim >highlight-cterm.vim
 "$script_dir"/nocombine.awk highlight-cterm.vim >highlight-nocombine.vim
 
 "$script_dir"/extract_syncolor_vim.awk syncolor.vim >syncolor-vim.vim

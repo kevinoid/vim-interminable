@@ -4,7 +4,7 @@
 " Maintainer:   Kevin Locke <kevin@kevinlocke.name>
 " Website:      https://github.com/kevinoid/vim-intermintable
 " License:      Code from highlight.c is VIM, the rest is Apache 2.0
-" Last Change:  2026 Dec 18
+" Last Change:  2026 Dec 22
 "
 " The interminable color scheme attempts to faithfully reproduce the
 " default Vim terminal color scheme in GUI mode (for GVim and
@@ -24,6 +24,7 @@ endif
 let g:colors_name = 'interminable'
 
 " === BEGIN code from Vim src/highlight.c ===
+highlight Normal term=NONE cterm=NONE ctermbg=NONE ctermfg=NONE gui=NONE guibg=NONE guifg=NONE guisp=NONE
 highlight ErrorMsg term=standout cterm=NONE ctermbg=DarkRed ctermfg=White gui=NONE guibg=#aa0000 guifg=#ffffff guisp=NONE
 highlight IncSearch term=reverse,bold,underline cterm=reverse,nocombine ctermbg=NONE ctermfg=NONE gui=reverse,nocombine guibg=NONE guifg=NONE guisp=NONE
 highlight ModeMsg term=bold cterm=bold,nocombine ctermbg=NONE ctermfg=NONE gui=bold,nocombine guibg=NONE guifg=NONE guisp=NONE
@@ -72,7 +73,6 @@ highlight! link PopupTitle Pmenu
 highlight! link MessageWindow WarningMsg
 highlight! link PopupNotification WarningMsg
 highlight! link PreInsert Added
-highlight Normal term=NONE cterm=NONE ctermbg=NONE ctermfg=NONE gui=NONE guibg=NONE guifg=NONE guisp=NONE
 if &background is# 'light'
     highlight Directory term=bold cterm=NONE ctermbg=NONE ctermfg=DarkBlue gui=NONE guibg=NONE guifg=#0000aa guisp=NONE
     highlight LineNr term=NONE cterm=NONE ctermbg=NONE ctermfg=Brown gui=NONE guibg=NONE guifg=#aa5500 guisp=NONE
