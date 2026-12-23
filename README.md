@@ -25,7 +25,7 @@ interminable-undercurl color scheme")
 
 ## Features
 
-- Compatible with Vim 8.0+ and Neovim 0.9+.
+- Compatible with Vim 8.0+ and Neovim 0.5+.
 - Optional undercurl for `Spell*` groups.
 
 

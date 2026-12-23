@@ -49,7 +49,10 @@ jobs:
       matrix:
         include:
         - {editor: neovim, version: stable}
+        - {editor: neovim, version: v0.5.0}
         - {editor: vim, version: stable}
+        # Ubuntu 18.04 LTS (bionic) shipped with 8.0.1453
+        - {editor: vim, version: v8.0.1453}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       with:
@@ -57,6 +60,9 @@ jobs:
 
     - uses: rhysd/action-setup-vim@6bdd3f21930f4d3603cae241f2addd0df566dad8   # v1.6.2
       id: vim
+      env:
+        # Work around compile errors with old code, new GCC
+        CC: gcc -std=gnu89
       with:
         neovim: ${{ matrix.editor == 'neovim' }}
         version: ${{ matrix.version }}
