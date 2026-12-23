@@ -63,15 +63,15 @@ jobs:
 
     - name: Test colorscheme
       env:
-        VIM: ${{ steps.vim.outputs.executable }}
+        VIM_EXE: ${{ steps.vim.outputs.executable }}
       run: |
-        "$VIM" -es -V1 -X -u NONE -i NONE -S test/test.vim
+        "$VIM_EXE" -es -V1 -X -u NONE -i NONE -S test/test.vim
 
     - name: Run check_colors.vim
       # check_colors.vim only ships with Vim, not Neovim
       # run latest version only, older versions add no value
       if: matrix.editor == 'vim' && matrix.version == 'stable'
       env:
-        VIM: ${{ steps.vim.outputs.executable }}
+        VIM_EXE: ${{ steps.vim.outputs.executable }}
       run: |
-        "$VIM" -es -V1 -X -u NONE -i NONE -S test/check_colors.vim
+        "$VIM_EXE" -es -V1 -X -u NONE -i NONE -S test/check_colors.vim
