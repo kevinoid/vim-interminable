@@ -9,6 +9,19 @@ default Vim terminal color scheme in
 ['termguicolors'](https://vimhelp.org/options.txt.html#%27termguicolors%27)),
 with optional support for spelling undercurl.
 
+Screenshot of `interminable`:
+
+![Screenshot of colors/interminable.vim in Vim with the appearance of the
+default terminal color scheme](screenshots/interminable.png "Screenshot of
+interminable color scheme")
+
+Screenshot of `interminable-undercurl`:
+
+![Screenshot of colors/interminable-undercurl.vim in Vim with the appearance
+of the default terminal color scheme with red undercurl below misspelled
+words](screenshots/interminable-undercurl.png "Screenshot of
+interminable-undercurl color scheme")
+
 
 ## Features
 
