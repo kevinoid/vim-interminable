@@ -1,6 +1,8 @@
 vim-interminable
 ================
 
+[![Build Status](https://img.shields.io/github/actions/workflow/status/kevinoid/vim-interminable/ci-vim.yml?branch=main&style=flat&label=build)](https://github.com/kevinoid/vim-interminable/actions/workflows/ci-vim.yml?query=branch%3Amain)
+
 A color scheme for [Vim](https://www.vim.org/) and
 [Neovim](https://neovim.io/) which attempts to faithfully reproduce the
 default Vim terminal color scheme in
