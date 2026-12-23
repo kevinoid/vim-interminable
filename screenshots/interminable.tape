@@ -16,5 +16,16 @@ Enter
 Sleep 0.1s
 Screenshot screenshots/interminable.png
 
+# Switch to interminable-undercurl colorscheme
+Type ":colorscheme interminable-undercurl | edit colors/interminable-undercurl.vim"
+Enter
+
+# Clear cmdline <https://vi.stackexchange.com/a/17366>
+Ctrl+L
+
+# Wait for load, then screenshot
+Sleep 0.1s
+Screenshot screenshots/interminable-undercurl.png
+
 # Exit Vim
 Type "ZZ"
